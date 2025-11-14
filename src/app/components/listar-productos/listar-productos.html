@@ -1,0 +1,37 @@
+<div class="product-list">
+
+    <mat-card class="product-card" *ngFor="let producto of productos">
+        <div class="product-image">
+            <img [src]="producto.processedImg" alt="product-image">
+        </div>
+
+        <div class="product-details">
+            <h2 class="product-name">{{ producto.nombre }}</h2>
+            <p class="product-description">{{ producto.descripcion }}</p>
+
+            <mat-divider></mat-divider>
+            <div class="product-info">
+                <div class="info-row">
+                    <span class="info-label">Precio:</span>
+                    <span class="info-value">${{ producto.precio }}</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Fecha:</span>
+                    <span class="info-value">{{ producto.fecha }}</span>
+                </div>
+            </div>
+        </div>
+        <mat-divider></mat-divider>
+        <div class="actions">
+            <button mat-raised-button color="accent" class="update-button"
+            [routerLink]="['/actualizar producto', producto.id]">
+                Actualizar
+            </button>
+
+
+            <button mat-raised-button color="warn" class="delete-button" (click)="borrar(producto.id)">
+                Borrar</button>
+        </div>
+
+    </mat-card>
+</div>
